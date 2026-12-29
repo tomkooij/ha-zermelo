@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zermelo koppelen",
+        "description": "Maak in het Zermelo-portal een koppelcode aan (Instellingen > Koppel externe applicatie). Een koppelcode werkt één keer.",
+        "data": {
+          "school": "School",
+          "credential": "Koppelcode of API-token",
+          "user": "Ander rooster (optioneel)"
+        },
+        "data_description": {
+          "school": "Het deel vóór .zportal.nl",
+          "credential": "De 12 cijfers van de koppelcode, of een bestaand token",
+          "user": "Leerlingnummer of docentcode. Leeg laten voor je eigen rooster."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw koppelen",
+        "description": "Zermelo accepteert het token niet meer. Maak een nieuwe koppelcode aan in het portal.",
+        "data": { "credential": "Koppelcode of API-token" }
+      }
+    },
+    "error": {
+      "invalid_school": "Vul alleen de naam in die vóór .zportal.nl staat",
+      "invalid_auth": "Koppelcode of token geweigerd: onjuist, verlopen of al gebruikt",
+      "unknown_school": "Deze school is niet gevonden bij Zermelo",
+      "no_permission": "Dit account mag dit rooster niet bekijken",
+      "cannot_connect": "Geen bruikbaar antwoord van Zermelo"
+    },
+    "abort": {
+      "already_configured": "Dit rooster is al ingesteld",
+      "reauth_successful": "Opnieuw gekoppeld",
+      "wrong_account": "Deze koppelcode hoort bij een ander account"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rooster",
+        "data": {
+          "show_cancelled": "Vervallen lessen in de agenda tonen",
+          "types": "Soorten afspraken"
+        },
+        "data_description": {
+          "show_cancelled": "Ze krijgen 'Vervalt:' voor de titel. Automatiseringen op agenda-items reageren er dan ook op.",
+          "types": "Geldt voor de agenda en de sensoren"
+        }
+      }
+    }
+  },
+  "selector": {
+    "types": {
+      "options": {
+        "lesson": "Les",
+        "exam": "Toets",
+        "activity": "Activiteit",
+        "choice": "Keuzeles",
+        "talk": "Gesprek",
+        "other": "Overig"
+      }
+    }
+  },
+  "entity": {
+    "calendar": { "schedule": { "name": "Agenda" } },
+    "sensor": {
+      "next_appointment": { "name": "Volgende les" },
+      "day_start": { "name": "Begin lesdag" },
+      "day_end": { "name": "Einde lesdag" },
+      "changes": { "name": "Roosterwijzigingen", "unit_of_measurement": "wijzigingen" },
+      "token_expires": { "name": "Token verloopt" }
+    }
+  },
+  "exceptions": {
+    "auth_failed": { "message": "Zermelo accepteert het token niet meer" }
+  }
+}

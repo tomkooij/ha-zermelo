@@ -1,0 +1,12 @@
+{
+  "domain": "zermelo",
+  "name": "Zermelo",
+  "codeowners": ["@tomkooij"],
+  "config_flow": true,
+  "documentation": "https://github.com/tomkooij/ha-zermelo",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tomkooij/ha-zermelo/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

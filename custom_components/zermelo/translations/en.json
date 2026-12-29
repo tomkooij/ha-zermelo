@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Zermelo",
+        "description": "Create a link code in the Zermelo portal (Settings > Connect external application). A code works once.",
+        "data": {
+          "school": "School",
+          "credential": "Link code or API token",
+          "user": "Other schedule (optional)"
+        },
+        "data_description": {
+          "school": "The part before .zportal.nl",
+          "credential": "The 12-digit link code, or an existing token",
+          "user": "Student number or teacher code. Leave empty for your own schedule."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect",
+        "description": "Zermelo no longer accepts the token. Create a new link code in the portal.",
+        "data": { "credential": "Link code or API token" }
+      }
+    },
+    "error": {
+      "invalid_school": "Enter only the name that comes before .zportal.nl",
+      "invalid_auth": "Code or token rejected: incorrect, expired or already used",
+      "unknown_school": "This school was not found at Zermelo",
+      "no_permission": "This account may not view this schedule",
+      "cannot_connect": "No usable answer from Zermelo"
+    },
+    "abort": {
+      "already_configured": "This schedule is already set up",
+      "reauth_successful": "Reconnected",
+      "wrong_account": "This code belongs to a different account"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Schedule",
+        "data": {
+          "show_cancelled": "Show cancelled lessons in the calendar",
+          "types": "Appointment types"
+        },
+        "data_description": {
+          "show_cancelled": "Their title starts with 'Vervalt:'. Calendar automations will then react to them too.",
+          "types": "Applies to the calendar and the sensors"
+        }
+      }
+    }
+  },
+  "selector": {
+    "types": {
+      "options": {
+        "lesson": "Lesson",
+        "exam": "Exam",
+        "activity": "Activity",
+        "choice": "Elective",
+        "talk": "Talk",
+        "other": "Other"
+      }
+    }
+  },
+  "entity": {
+    "calendar": { "schedule": { "name": "Calendar" } },
+    "sensor": {
+      "next_appointment": { "name": "Next lesson" },
+      "day_start": { "name": "School day start" },
+      "day_end": { "name": "School day end" },
+      "changes": { "name": "Schedule changes", "unit_of_measurement": "changes" },
+      "token_expires": { "name": "Token expires" }
+    }
+  },
+  "exceptions": {
+    "auth_failed": { "message": "Zermelo no longer accepts the token" }
+  }
+}
