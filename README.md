@@ -23,7 +23,7 @@ Voor meer roosters voeg je de integratie vaker toe. Verloopt het token, dan vraa
 |---|---|
 | Agenda | Alle afspraken, met lokaal, lesuur, groep en docent |
 | Volgende les | Eerstvolgende afspraak die nog moet beginnen; details in de attributen |
-| Begin lesdag / Einde lesdag | Van vandaag; na de laatste les van de volgende lesdag (tot 3 weken vooruit) |
+| Begin lesdag / Einde lesdag | Van vandaag; na de laatste les van de volgende lesdag (tot 3 weken vooruit). *Begin lesdag* heeft alle lessen van die dag in het attribuut `lessons` |
 | Roosterwijzigingen | Aantal komende gewijzigde of vervallen afspraken, met de lijst in de attributen |
 | Token verloopt | Vervaldatum, als het account die mag opvragen |
 

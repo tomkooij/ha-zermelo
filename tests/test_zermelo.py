@@ -112,7 +112,9 @@ async def test_sensors(hass, entry, aioclient_mock):
     first = state(hass, entry, "next_appointment")
     assert first.state == "na 3.na3d"
     assert first.attributes["locations"] == ["b13"]
-    assert state(hass, entry, "day_start").state == "2026-12-07T07:30:00+00:00"
+    start = state(hass, entry, "day_start")
+    assert start.state == "2026-12-07T07:30:00+00:00"
+    assert [i["summary"] for i in start.attributes["lessons"]] == ["na 3.na3d", "na 6.na2"]
     assert state(hass, entry, "day_end").state == "2026-12-07T13:05:00+00:00"
     changes = state(hass, entry, "changes")
     assert changes.state == "1"
@@ -139,7 +141,9 @@ async def test_day_rolls_over(hass, entry, aioclient_mock, freezer):
             assert state(hass, entry, "schedule").state == "on"
     assert aioclient_mock.call_count == before
     # dinsdag: het eerste uur vervalt, dus 10:00
-    assert state(hass, entry, "day_start").state == "2026-12-08T09:00:00+00:00"
+    start = state(hass, entry, "day_start")
+    assert start.state == "2026-12-08T09:00:00+00:00"
+    assert [i["summary"] for i in start.attributes["lessons"]] == ["na 6.na2"]
 
 
 async def test_calendar(hass, entry, aioclient_mock):

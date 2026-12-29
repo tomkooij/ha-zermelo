@@ -64,6 +64,9 @@ SENSORS = (
         key="day_start",
         device_class=SensorDeviceClass.TIMESTAMP,
         value=lambda c: min((i.start for i in c.school_day()), default=None),
+        attributes=lambda c: {
+            "lessons": [_details(i, c.own_code) for i in c.school_day()]
+        },
     ),
     ZermeloSensorDescription(
         key="day_end",
@@ -101,7 +104,7 @@ class ZermeloSensor(ZermeloEntity, SensorEntity):
     """Eén waarde uit het rooster."""
 
     entity_description: ZermeloSensorDescription
-    _unrecorded_attributes = frozenset({"changes"})
+    _unrecorded_attributes = frozenset({"changes", "lessons"})
 
     def __init__(
         self, coordinator: ZermeloCoordinator, description: ZermeloSensorDescription
