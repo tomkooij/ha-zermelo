@@ -67,7 +67,7 @@
       "next_appointment": { "name": "Volgende les" },
       "day_start": { "name": "Begin lesdag" },
       "day_end": { "name": "Einde lesdag" },
-      "changes": { "name": "Roosterwijzigingen", "unit_of_measurement": "wijzigingen" },
+      "changes": { "name": "Roosterwijzigingen" },
       "token_expires": { "name": "Token verloopt" }
     }
   },

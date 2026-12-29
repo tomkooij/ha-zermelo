@@ -117,6 +117,7 @@ async def test_sensors(hass, entry, aioclient_mock):
     changes = state(hass, entry, "changes")
     assert changes.state == "1"
     assert changes.attributes["changes"][0]["change"] == "Les vervalt"
+    assert changes.attributes["unit_of_measurement"] == "wijzigingen"
     assert state(hass, entry, "token_expires").state.startswith("2027-")
     call = aioclient_mock.mock_calls[0]
     assert call[3]["Authorization"] == "Bearer tok1"

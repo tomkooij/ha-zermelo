@@ -67,7 +67,7 @@
       "next_appointment": { "name": "Next lesson" },
       "day_start": { "name": "School day start" },
       "day_end": { "name": "School day end" },
-      "changes": { "name": "Schedule changes", "unit_of_measurement": "changes" },
+      "changes": { "name": "Schedule changes" },
       "token_expires": { "name": "Token expires" }
     }
   },

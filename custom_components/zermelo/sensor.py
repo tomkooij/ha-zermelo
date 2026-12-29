@@ -72,6 +72,8 @@ SENSORS = (
     ),
     ZermeloSensorDescription(
         key="changes",
+        # Vertaalde eenheden toont HA altijd in het Engels; Zermelo is Nederlands.
+        native_unit_of_measurement="wijzigingen",
         value=lambda c: len(c.changes()),
         attributes=lambda c: {
             "changes": [_details(i, c.own_code) for i in c.changes()]
